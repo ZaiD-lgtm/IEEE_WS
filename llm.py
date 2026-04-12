@@ -6,10 +6,10 @@ from langchain_mistralai import ChatMistralAI
 
 load_dotenv()
 
-
 def get_llm(provider="gemini"):
     if provider == "gemini":
-        api_key = os.getenv("GEMINI_01")
+        # api_key = os.getenv("GEMINI_02")
+        api_key = os.getenv("GOOGLE_CLOUD")
         if not api_key: raise ValueError("gemini api key missing")
         return ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0, google_api_key=api_key)
 

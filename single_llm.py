@@ -4,22 +4,24 @@ class SingleLLMPlayer:
     def __init__(self, provider="gemini"):
         self.llm = get_llm(provider)
 
-    #stateless llm call-- no knowledge of past
+    #stateless llm call -- no knowledge of past and no context across rounds
     def move(self, history):
         prompt = f"""
 You are playing Rock-Paper-Scissors.
 
-Opponent move history:
+move history played by you:
 {history}
-
-Try to:
-1. Guess the opponent's next move
-2. Choose the best counter
 
 Respond with ONLY:
 Rock or Paper or Scissors
 """
-
+#         prompt = f"""
+#         You are playing Rock-Paper-Scissors.
+#
+#         Respond with ONLY:
+#         Rock or Paper or Scissors
+#         try not to pick rock everytime
+#         """
         response = self.llm.invoke(prompt)
 
         # Different models return slightly different formats

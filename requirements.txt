@@ -1,0 +1,21 @@
+# Core LangChain ecosystem
+langchain==0.1.20
+langchain-core==0.1.52
+langchain-community==0.0.38
+langchain-openai
+
+# LLM providers
+langchain-google-genai
+openai
+
+# UI
+streamlit
+
+# Data handling (for graph)
+pandas
+
+# Structured outputs
+pydantic
+
+# Utilities
+numpy

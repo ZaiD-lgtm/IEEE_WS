@@ -1,8 +1,8 @@
 # agent.py
-
 from typing import Literal
 from pydantic import BaseModel, Field
 from langchain_core.prompts import ChatPromptTemplate
+# from langchain.memory import ConversationBufferMemory
 from llm import get_llm
 
 # structure of output
@@ -53,6 +53,7 @@ Based on this:
 Return structured output.
 """)
         ])
+
 
         #LCEL Chains- LangChain Expression Language
         self.analysis_chain = self.analysis_prompt | self.llm
